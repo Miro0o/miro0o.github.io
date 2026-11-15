@@ -374,7 +374,13 @@
   };
 
   const drawFireworks = (frame, time, projection) => {
-    if (!projection) return;
+    if (
+      !projection
+      || projection.x < 0
+      || projection.x >= width
+      || projection.y < 0
+      || projection.y >= height
+    ) return;
 
     const cycle = 11000;
     const launchDuration = 1800;
@@ -382,9 +388,7 @@
     const burstStep = 520;
     const phase = time % cycle;
 
-    const maxRadius = 1 + Math.floor(burstDuration / burstStep);
-    const edgePadding = Math.max(24, Math.ceil(maxRadius * fireworkCellAspect + fireworkGlyphScale / 2));
-    const centerX = Math.round(clamp(projection.x, edgePadding, width - 1 - edgePadding));
+    const centerX = Math.round(projection.x);
     const centerY = Math.round(clamp(projection.y - 20, 18, 20));
 
     if (phase < launchDuration) {
