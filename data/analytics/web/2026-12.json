@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "cloudflare-web-analytics",
+    "hostname": "miro0o.github.io",
+    "excludeBots": true,
+    "siteHash": "737e6890efb83f79"
+  },
+  "days": [
+    {
+      "date": "2026-12-01",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
+    },
+    {
+      "date": "2026-12-02",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
+    },
+    {
+      "date": "2026-12-03",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
+    },
+    {
+      "date": "2026-12-04",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
+    },
+    {
+      "date": "2026-12-05",
+      "pageViews": 6,
+      "visits": 1,
+      "countries": [
+        {
+          "code": "JP",
+          "pageViews": 6,
+          "visits": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
+    },
+    {
+      "date": "2026-12-07",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
+    },
+    {
+      "date": "2026-12-08",
+      "pageViews": 6,
+      "visits": 2,
+      "countries": [
+        {
+          "code": "NL",
+          "pageViews": 6,
+          "visits": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
+    },
+    {
+      "date": "2026-12-10",
+      "pageViews": 8,
+      "visits": 2,
+      "countries": [
+        {
+          "code": "JP",
+          "pageViews": 8,
+          "visits": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "pageViews": 3,
+      "visits": 1,
+      "countries": [
+        {
+          "code": "JP",
+          "pageViews": 3,
+          "visits": 1
+        }
+      ]
+    }
+  ]
+}
