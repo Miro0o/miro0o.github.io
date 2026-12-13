@@ -418,25 +418,30 @@ main {
   border: 0;
   padding: 0;
   color: rgba(31, 33, 30, 0.56);
-  font: 700 0.68rem/0.94 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font: 700 0.68rem/1 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   letter-spacing: 0;
   user-select: none;
   white-space: pre;
   cursor: crosshair;
-  transform-origin: center;
+}
+
+.ascii-row {
+  display: flex;
+  height: 1em;
 }
 
 .ascii-cell {
   display: inline-block;
-  width: 0.61em;
+  flex: none;
+  width: var(--ascii-cell-width);
   min-height: 1em;
   color: rgba(31, 33, 30, 0.1);
   transition: none;
 }
 
 .ascii-run {
-  width: calc(var(--ascii-run-length) * 0.61em);
-  letter-spacing: calc(0.61em - 1ch);
+  width: calc(var(--ascii-run-length) * var(--ascii-cell-width));
+  letter-spacing: calc(var(--ascii-cell-width) - 1ch);
 }
 
 .ascii-cell.is-universe {
@@ -462,7 +467,6 @@ main {
 
 .ascii-cell.is-firework {
   color: #d38a18;
-  transform: scaleX(var(--firework-glyph-scale, 1));
 }
 
 .ascii-cell.is-firework.tone-firework-gold {

@@ -270,6 +270,24 @@
 }
 
 @media (max-width: 850px), (hover: none) and (pointer: coarse) {
+  .page:has(.academic-profile) {
+    min-height: 100dvh;
+  }
+
+  .academic-main:has(> .academic-profile) {
+    padding-bottom: 0;
+  }
+
+  .academic-bio p:last-child {
+    margin-bottom: 0;
+  }
+
+  .academic-profile > .knowledge-arrow[data-direction="down"] {
+    position: static;
+    margin-inline: auto;
+    translate: none;
+  }
+
   .academic-title-row {
     display: flex;
     align-items: flex-start;

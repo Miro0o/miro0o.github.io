@@ -17,7 +17,7 @@ const academicPages = [
 const sharedStyles = ["base-home", "site-shell-worldmodel", "collection"];
 const versionedFiles = [
   ...[...sharedStyles, "academic"].map(name => `assets/styles/${name}.css`),
-  ...["theme-switcher", "academic-pages", "academic-reading", "academic-viewer", "diagram-zoom", "thinking-accordion"]
+  ...["theme-switcher", "academic-pages", "academic-reading", "academic-viewer", "diagram-zoom", "earth-camera", "home-scene", "thinking-mosaic", "thinking-accordion"]
     .map(name => `assets/scripts/${name}.js`)
 ];
 const versions = new Map(versionedFiles.map(path => [

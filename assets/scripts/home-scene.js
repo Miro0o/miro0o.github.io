@@ -6,28 +6,15 @@
   const footerCompanions = document.querySelector(".footer-companions");
   const footerCompanionGroup = document.querySelector(".footer-companion-group");
   const thoughtBubble = document.getElementById("footer-thought");
-  const width = 220;
-  const height = 64;
-  const earth = {
-    cx: width / 2,
-    cy: height + 16,
-    rx: 212,
-    ry: 58
-  };
-  const cellCount = width * height;
+  const skyWidth = 220;
+  const skyHeight = 64;
+  let width = 0;
+  let height = 0;
+  let cellWidth, cellHeight;
+  let earth, earthSurfaceCells;
   const spaceCode = " ".charCodeAt(0);
   const rows = [];
-  const renderedChars = new Uint16Array(cellCount);
-  const renderedRegions = new Uint8Array(cellCount);
-  const renderedClasses = new Uint16Array(cellCount);
-  renderedChars.fill(0xffff);
-  renderedRegions.fill(0xff);
-  renderedClasses.fill(0xffff);
-  const frame = {
-    chars: new Uint16Array(cellCount),
-    regions: new Uint8Array(cellCount),
-    tones: new Uint8Array(cellCount)
-  };
+  let frame, renderedChars, renderedRegions, renderedClasses;
   const regionNames = ["", "universe", "firework", "earth", "author", "self", "worldmodel"];
   const regionIds = Object.fromEntries(regionNames.map((name, index) => [name, index]));
   const toneNames = [""];
@@ -42,12 +29,10 @@
     return id;
   };
   const classNameCache = new Map();
-  let rotationAngle = 0;
+  let rotationAngle = window.earthOrientation.longitude;
   let previousTime = 0;
   let isAuthorHovered = false;
   let hoverClearTimer = 0;
-  let fireworkCellAspect = 2;
-  let fireworkGlyphScale = 1;
   const labels = {
     universe: "The wider universe.",
     firework: "Fireworks over Hong Kong.",
@@ -116,25 +101,19 @@
 
   const toRadians = (degrees) => degrees * Math.PI / 180;
 
-  const wrapRadians = (radians) => {
-    const fullTurn = Math.PI * 2;
-    return ((((radians + Math.PI) % fullTurn) + fullTurn) % fullTurn) - Math.PI;
-  };
-
   const earthRotation = () => rotationAngle;
 
-  const projectEarthPoint = (lon, lat, angle) => {
-    const latRadians = toRadians(lat);
-    const localLon = wrapRadians(toRadians(lon) - angle);
-    const cosLat = Math.cos(latRadians);
-    const z = cosLat * Math.cos(localLon);
-
-    if (z <= 0.22) return null;
+  const { sinTilt, cosTilt } = window.earthOrientation;
+  const projectEarthPoint = (longitude, sinLat, cosLat, angle) => {
+    const localLon = longitude - angle;
+    const front = cosLat * Math.cos(localLon);
+    if (front * cosTilt + sinLat * sinTilt <= 0.22) return null;
+    const east = cosLat * Math.sin(localLon);
+    const north = sinLat * cosTilt - front * sinTilt;
 
     return {
-      x: earth.cx + earth.rx * cosLat * Math.sin(localLon),
-      y: earth.cy - earth.ry * Math.sin(latRadians),
-      z
+      x: (earth.centerX + earth.radius * east) / cellWidth - 0.5,
+      y: (earth.centerY - earth.verticalRadius * north) / cellHeight - 0.5
     };
   };
 
@@ -176,7 +155,7 @@
       return seed / 4294967296;
     };
     return Array.from({ length: 58 }, () => ({
-      x: Math.floor(random() * width),
+      x: Math.floor(random() * skyWidth),
       y: Math.floor(random() * 34),
       char: [".", ".", "'", "*", "`", "+"][Math.floor(random() * 6)],
       tone: ["sky-star", "sky-star", "sky-blue", "sky-gold", "sky-violet"][Math.floor(random() * 5)],
@@ -251,7 +230,6 @@
   }).filter(Boolean));
 
   const authorSite = { lon: 114.1694, lat: 22.3193 };
-  rotationAngle = toRadians(authorSite.lon - 22);
   const authorPin = [
     " . ",
     "/o\\",
@@ -270,7 +248,7 @@
   const cityLightPoints = (() => {
     const longitudes = [];
     const cosLatitudes = [];
-    const projectedY = [];
+    const sinLatitudes = [];
     const chars = [];
     const tones = [];
     nightLightSamples.forEach(({ lon, lat, intensity }) => {
@@ -295,7 +273,7 @@
               : "earth-city-glow";
         longitudes.push(toRadians(pointLon));
         cosLatitudes.push(Math.cos(latitude));
-        projectedY.push(earth.cy - earth.ry * Math.sin(latitude));
+        sinLatitudes.push(Math.sin(latitude));
         chars.push(char.charCodeAt(0));
         tones.push(toneIdFor(tone));
       }
@@ -304,7 +282,7 @@
       length: longitudes.length,
       longitude: new Float64Array(longitudes),
       cosLatitude: new Float64Array(cosLatitudes),
-      y: new Float64Array(projectedY),
+      sinLatitude: new Float64Array(sinLatitudes),
       char: new Uint16Array(chars),
       tone: new Uint8Array(tones)
     };
@@ -313,50 +291,62 @@
   nightLightRows = null;
   window.NIGHT_LIGHT_ROWS = null;
 
-  const buildRows = () => {
+  const buildGrid = () => {
+    const cellCount = width * height;
+    frame = {
+      chars: new Uint16Array(cellCount),
+      regions: new Uint8Array(cellCount),
+      tones: new Uint8Array(cellCount)
+    };
+    renderedChars = new Uint16Array(cellCount).fill(0xffff);
+    renderedRegions = new Uint8Array(cellCount);
+    renderedClasses = new Uint16Array(cellCount);
     const fragment = document.createDocumentFragment();
+    rows.length = 0;
     for (let y = 0; y < height; y += 1) {
       const row = document.createElement("span");
       row.className = "ascii-row";
       rows.push(row);
       fragment.appendChild(row);
-      fragment.appendChild(document.createTextNode("\n"));
     }
-    map.appendChild(fragment);
+    map.replaceChildren(fragment);
   };
 
   const fitAsciiMap = () => {
-    map.style.fontSize = "";
-    map.style.transform = "";
     const { clientWidth, clientHeight } = diagram;
     const diagramStyle = window.getComputedStyle(diagram);
     const inlinePadding = parseFloat(diagramStyle.paddingLeft) + parseFloat(diagramStyle.paddingRight);
-    const availableWidth = Math.max(0, clientWidth - inlinePadding);
-    const mapWidth = map.scrollWidth;
-    const mapHeight = map.scrollHeight;
-    if (!availableWidth || !clientHeight || !mapWidth || !mapHeight) return;
+    const availableWidth = clientWidth - inlinePadding;
+    const availableHeight = clientHeight * 0.96;
+    if (availableWidth <= 0 || availableHeight <= 0) return;
 
-    const baseFontSize = parseFloat(window.getComputedStyle(map).fontSize);
-    if (!baseFontSize) return;
-
-    const scaleX = Math.min(1.12, (availableWidth * 0.998) / mapWidth);
-    const scaleY = Math.min(1.12, (clientHeight * 0.96) / mapHeight);
-    map.style.transform = `scale(${scaleX}, ${scaleY})`;
-
-    // Use the rendered cell proportions so bursts stay round as the scene stretches.
-    const firstRow = rows[0].getBoundingClientRect();
-    const cellWidth = firstRow.width / width;
-    const cellHeight = rows[1].getBoundingClientRect().top - firstRow.top;
-    fireworkCellAspect = cellHeight / cellWidth;
-    fireworkGlyphScale = scaleY / scaleX;
-    map.style.setProperty("--firework-glyph-scale", fireworkGlyphScale);
+    // Reflow roughly the original number of glyphs at their natural aspect.
+    // Quantize the pitches to CSS layout units so long rows stay aligned.
+    const fontSize = Math.sqrt(availableWidth * availableHeight / (skyWidth * skyHeight * 0.61));
+    cellHeight = Math.max(1, Math.round(fontSize * 64) / 64);
+    cellWidth = Math.max(1, Math.round(cellHeight * 0.61 * 64) / 64);
+    const columns = Math.max(1, Math.floor(availableWidth / cellWidth));
+    const lines = Math.max(1, Math.floor(availableHeight / cellHeight));
+    if (columns !== width || lines !== height) {
+      width = columns;
+      height = lines;
+      buildGrid();
+    }
+    map.style.fontSize = cellHeight + "px";
+    map.style.setProperty("--ascii-cell-width", cellWidth + "px");
+    earth = window.getEarthView(width * cellWidth, height * cellHeight);
+    earthSurfaceCells = sampleEarthSurface();
+    syncFrame(drawScene(previousTime));
   };
 
+  const skyColumn = x => Math.round(x / skyWidth * width);
+  const skyRow = y => Math.round(y / skyHeight * height);
+
   const drawSky = (frame, time) => {
-    skySwirls.forEach((swirl) => putSprite(frame, swirl.x, swirl.y, swirl.lines, "universe", swirl.tone));
+    skySwirls.forEach((swirl) => putSprite(frame, skyColumn(swirl.x), skyRow(swirl.y), swirl.lines, "universe", swirl.tone));
     stars.forEach((star) => {
       const bright = Math.sin(time / 900 + star.phase) > 0.55;
-      setCell(frame, star.x, star.y, bright ? "*" : star.char, "universe", star.tone);
+      setCell(frame, skyColumn(star.x), skyRow(star.y), bright ? "*" : star.char, "universe", star.tone);
     });
   };
 
@@ -366,8 +356,8 @@
     if (phase > 1500) return;
 
     const progress = phase / 1500;
-    const headX = Math.round(width - 20 - progress * 92);
-    const headY = Math.round(10 + progress * 14);
+    const headX = skyColumn(skyWidth - 20 - progress * 92);
+    const headY = skyRow(10 + progress * 14);
     const trail = ["*", "+", "-", "-", "."];
 
     trail.forEach((char, index) => {
@@ -391,7 +381,7 @@
     const phase = time % cycle;
 
     const centerX = Math.round(projection.x);
-    const centerY = Math.round(clamp(projection.y - 20, 18, 20));
+    const centerY = Math.round(clamp(projection.y - skyRow(20), skyRow(18), skyRow(20)));
 
     if (phase < launchDuration) {
       const progress = phase / launchDuration;
@@ -434,7 +424,7 @@
     points.forEach(([x, y, char], index) => {
       setCell(
         frame,
-        centerX + Math.round(x * fireworkCellAspect / 2),
+        centerX + Math.round(x * cellHeight / (2 * cellWidth)),
         centerY + y,
         char,
         "firework",
@@ -503,46 +493,37 @@
     "earth-ice": ".:-^"
   };
 
-  const earthSurfaceCells = (() => {
-    const earthTop = Math.max(0, Math.floor(earth.cy - earth.ry) - 1);
-    let length = 0;
-    for (let y = earthTop; y < height; y += 1) {
-      for (let x = 0; x < width; x += 1) {
-        const dx = (x - earth.cx) / earth.rx;
-        const dy = (y - earth.cy) / earth.ry;
-        if (dx * dx + dy * dy <= 1) length += 1;
-      }
-    }
-
+  const sampleEarthSurface = () => {
+    const earthTop = Math.max(0, Math.floor(earth.horizon / cellHeight));
+    const capacity = width * (height - earthTop);
     const surface = {
-      length,
-      x: new Uint16Array(length),
-      y: new Uint8Array(length),
-      longitude: new Float64Array(length),
-      latitude: new Float64Array(length),
-      rim: new Uint8Array(length)
+      length: 0,
+      x: new Uint16Array(capacity),
+      y: new Uint16Array(capacity),
+      longitude: new Float64Array(capacity),
+      latitude: new Float64Array(capacity),
+      rim: new Uint8Array(capacity)
     };
-    let index = 0;
     for (let y = earthTop; y < height; y += 1) {
+      const north = (earth.centerY - (y + 0.5) * cellHeight) / earth.verticalRadius;
       for (let x = 0; x < width; x += 1) {
-        const dx = (x - earth.cx) / earth.rx;
-        const dy = (y - earth.cy) / earth.ry;
-        const sphere = dx * dx + dy * dy;
+        const east = ((x + 0.5) * cellWidth - earth.centerX) / earth.radius;
+        const sphere = east * east + north * north;
         if (sphere > 1) continue;
-        const z = Math.sqrt(1 - sphere);
-        const top = earth.cy - earth.ry * Math.sqrt(Math.max(0, 1 - dx * dx));
+        const depth = Math.sqrt(1 - sphere);
+        const top = earth.centerY - earth.verticalRadius * Math.sqrt(1 - east * east);
+        const index = surface.length++;
         surface.x[index] = x;
         surface.y[index] = y;
-        surface.longitude[index] = Math.atan2(dx, z);
-        surface.latitude[index] = Math.asin(clamp(-dy, -1, 1));
-        surface.rim[index] = Number(Math.abs(y - top) < 0.62);
-        index += 1;
+        surface.longitude[index] = Math.atan2(east, depth * cosTilt - north * sinTilt);
+        surface.latitude[index] = Math.asin(clamp(north * cosTilt + depth * sinTilt, -1, 1));
+        surface.rim[index] = Number((y + 0.5) * cellHeight - top < cellHeight * 0.62);
       }
     }
     return surface;
-  })();
+  };
 
-  const drawEarth = (frame, time) => {
+  const drawEarth = (frame) => {
     // Project a rotating sphere, then sample compact Natural Earth-derived
     // land/terrain rasters so continents do not collapse into latitude bands.
     const angle = earthRotation();
@@ -579,9 +560,7 @@
 
         const cellX = x + col;
         const cellY = y + row;
-        const dx = (cellX - earth.cx) / earth.rx;
-        const dy = (cellY - earth.cy) / earth.ry;
-        if (dx * dx + dy * dy > 1) return;
+        if (frame.regions[cellY * width + cellX] !== regionIds.earth) return;
 
         setCell(frame, cellX, cellY, char, region, tone, paintSpaces);
       });
@@ -593,14 +572,18 @@
   const drawCityLights = (frame) => {
     const angle = earthRotation();
     for (let pointIndex = 0; pointIndex < cityLightPoints.length; pointIndex += 1) {
-      const localLon = wrapRadians(cityLightPoints.longitude[pointIndex] - angle);
-      const cosLatitude = cityLightPoints.cosLatitude[pointIndex];
-      const z = cosLatitude * Math.cos(localLon);
-      if (z <= 0.22) continue;
-      const x = Math.round(earth.cx + earth.rx * cosLatitude * Math.sin(localLon));
-      const y = Math.round(cityLightPoints.y[pointIndex]);
+      const point = projectEarthPoint(
+        cityLightPoints.longitude[pointIndex],
+        cityLightPoints.sinLatitude[pointIndex],
+        cityLightPoints.cosLatitude[pointIndex],
+        angle
+      );
+      if (!point) continue;
+      const x = Math.round(point.x);
+      const y = Math.round(point.y);
       if (x < 0 || x >= width || y < 0 || y >= height) continue;
       const index = y * width + x;
+      if (frame.regions[index] !== regionIds.earth) continue;
       const currentTone = toneNames[frame.tones[index]];
       if (
         currentTone.startsWith("earth-city")
@@ -621,10 +604,13 @@
 
   const drawScene = (time) => {
     const frame = createFrame();
-    const authorProjection = projectEarthPoint(authorSite.lon, authorSite.lat, earthRotation());
+    const latitude = toRadians(authorSite.lat);
+    const authorProjection = projectEarthPoint(
+      toRadians(authorSite.lon), Math.sin(latitude), Math.cos(latitude), earthRotation()
+    );
     drawSky(frame, time);
     drawShootingStars(frame, time);
-    drawEarth(frame, time);
+    drawEarth(frame);
     drawCityLights(frame);
     drawAuthorPin(frame, authorProjection);
     drawFireworks(frame, time, authorProjection);
@@ -797,12 +783,10 @@
       rotationAngle += delta / 42000;
     }
 
-    syncFrame(drawScene(time));
+    if (earth) syncFrame(drawScene(time));
     scheduleAnimation();
   };
 
-  buildRows();
-  syncFrame(drawScene(0));
   fitAsciiMap();
   scheduleAnimation();
   document.addEventListener("visibilitychange", () => {

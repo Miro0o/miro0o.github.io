@@ -6,13 +6,15 @@
   <meta name="description" content="Human knowledge and individual experience.">
   <title>Yiqing Sun - Human Thinking</title>
   <script src="assets/scripts/theme-switcher.js?v=34aad13ac7"></script>
-  <link rel="stylesheet" href="assets/styles/base-home.css?v=e8f497b830">
-  <link rel="stylesheet" href="assets/styles/site-shell-worldmodel.css?v=beabe17499">
-  <link rel="stylesheet" href="assets/styles/collection.css?v=367f8fdab9">
+  <link rel="stylesheet" href="assets/styles/base-home.css?v=fa14fd279c">
+  <link rel="stylesheet" href="assets/styles/site-shell-worldmodel.css?v=f7cf183699">
+  <link rel="stylesheet" href="assets/styles/collection.css?v=226fd2609f">
   <script src="assets/scripts/nav-menu.js" defer></script>
   <script src="assets/scripts/diagram-zoom.js?v=4575c08a93" defer></script>
   <script src="assets/scripts/diagram-sources.js" defer></script>
-  <script src="assets/scripts/thinking-accordion.js?v=f091fd7a18" defer></script>
+  <script src="assets/scripts/earth-camera.js?v=157fc4f327" defer></script>
+  <script src="assets/scripts/thinking-mosaic.js?v=63ddc80d10" defer></script>
+  <script src="assets/scripts/thinking-accordion.js?v=fea2e85048" defer></script>
 </head>
 <body class="worldmodel-page thinking-page">
   <svg class="sr-only" aria-hidden="true" focusable="false">
@@ -74,7 +76,11 @@
                 </svg>
               </span>
               <div class="thinking-mosaic-scene">
-                <span class="thinking-mosaic-art" aria-hidden="true"></span>
+                <span class="thinking-mosaic-sky" aria-hidden="true"></span>
+                <span class="thinking-mosaic-art" aria-hidden="true">
+                  <img src="assets/images/collections/thinking-mosaic-earth-day.webp" data-night-src="assets/images/collections/thinking-mosaic-earth-night.webp" width="640" height="320" alt="">
+                  <canvas width="396" height="100"></canvas>
+                </span>
                 <img class="thinking-mosaic-boy" src="assets/images/collections/thinking-mosaic-person.webp?v=2" width="240" height="252" alt="">
               </div>
               <span class="thinking-mosaic-trail" aria-hidden="true"></span>
@@ -95,7 +101,7 @@
             </button>
           </div>
         </div>
-        <section class="thinking-panel card-knowledge" id="human-knowledge" aria-labelledby="knowledge-title" hidden>
+        <section class="thinking-panel" id="human-knowledge" aria-labelledby="knowledge-title" hidden>
           <button class="thinking-panel-close" type="button" aria-label="Close Human Knowledge"><span class="knowledge-close-label">Close</span> <span aria-hidden="true">×</span></button>
           <div class="knowledge-gallery">
             <div class="knowledge-viewport">
@@ -110,12 +116,8 @@
             <div class="diagram-caption" hidden></div>
             <span class="sr-only" role="status"></span>
           </div>
-          <div class="thinking-book-cover" aria-hidden="true">
-            <div class="thinking-book-leaf leaf-left"></div>
-            <div class="thinking-book-leaf leaf-right"></div>
-          </div>
         </section>
-        <section class="thinking-panel card-experience" id="individual-experience" aria-labelledby="experience-title" hidden>
+        <section class="thinking-panel" id="individual-experience" aria-labelledby="experience-title" hidden>
           <div class="thinking-topic-content">
             <button class="thinking-panel-close" type="button" aria-label="Close Individual Experience">Close <span aria-hidden="true">×</span></button>
             <figure class="experience-song">
@@ -127,10 +129,6 @@
               </template>
               <figcaption>the real life.</figcaption>
             </figure>
-          </div>
-          <div class="thinking-book-cover" aria-hidden="true">
-            <div class="thinking-book-leaf leaf-left"></div>
-            <div class="thinking-book-leaf leaf-right"></div>
           </div>
         </section>
       </div>

@@ -140,8 +140,9 @@
     touchStart = null;
     if (Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;
     event.preventDefault();
-    if (Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? "left" : "right");
-    else move(dy < 0 ? "up" : "down");
+    // Drag the current diagram away to reveal its neighbor on the opposite side.
+    if (Math.abs(dx) > Math.abs(dy)) move(dx > 0 ? "left" : "right");
+    else move(dy > 0 ? "up" : "down");
   }, { passive: false });
 
   let activeCard = null;
