@@ -1,0 +1,751 @@
+.collection-deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(13px, 1.9vw, 26px);
+  padding-block: 10px 18px;
+}
+
+.collection-card {
+  --card-paper: #f4eddf;
+  --card-ink: #211f1b;
+  --card-tilt: -0.65deg;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  min-height: var(--card-height, clamp(248px, 29vw, 328px));
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(13px, 1.6vw, 21px);
+  border: 0;
+  border-radius: 5px 3px 6px 4px / 3px 6px 4px 7px;
+  color: var(--card-ink);
+  background: var(--card-paper);
+  box-shadow: 1px 3px 0 -1px #bcb3a2, 2px 6px 12px #261e1933;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: rotate(var(--card-tilt));
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.collection-card:nth-child(even),
+.thinking-topic:nth-child(even) .collection-card {
+  --card-tilt: 0.55deg;
+}
+
+:root[data-theme="night"] .collection-card {
+  --card-paper: #eae2d3;
+  box-shadow: 1px 3px 0 -1px #817665, 2px 7px 15px #0007;
+}
+
+.collection-card::before,
+.collection-card::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+.collection-card::before {
+  inset: 5px 5px 14px;
+  z-index: -1;
+  background: var(--card-art) center bottom / cover no-repeat;
+  filter: url("#cover-mosaic");
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(#000 0 64%, #000d 76%, transparent 97%);
+}
+
+.collection-card::after {
+  inset: 2px;
+  background: url("../images/collections/card-ink-frame.webp") center / 100% 100% no-repeat;
+}
+
+.collection-card:focus-visible,
+.thinking-topic:focus-visible .collection-card {
+  box-shadow: 2px 9px 16px #211d1740;
+  transform: translateY(-4px);
+}
+
+@media (hover: hover) {
+  .collection-card:hover,
+  .thinking-topic:hover .collection-card {
+    box-shadow: 2px 9px 16px #211d1740;
+    transform: translateY(-4px);
+  }
+}
+
+.collection-card:active,
+.thinking-topic:active .collection-card {
+  transform: translateY(1px) scale(0.985) rotate(var(--card-tilt));
+}
+
+.card-knowledge {
+  --card-art: url("../images/collections/universe_outline.excalidraw.svg?v=3#artwork");
+}
+
+:root[data-theme="night"] .card-knowledge {
+  --card-art: url("../images/collections/universe_outline-night.excalidraw.svg?v=3#artwork");
+}
+
+.collection-card.card-knowledge {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  background-color: transparent;
+  content: var(--card-art);
+}
+
+.card-knowledge .thinking-book-leaf,
+.card-experience .thinking-book-leaf {
+  background-color: transparent;
+}
+
+.card-knowledge .thinking-book-leaf::before {
+  background-position: center;
+  background-size: contain;
+}
+
+.card-experience {
+  --card-art: none;
+}
+
+.thinking-masthead {
+  --title-drop: clamp(0px, 8rem - 20vw, 2.1rem);
+  padding-bottom: var(--title-drop);
+}
+
+.thinking-title {
+  top: calc(50% + var(--title-drop) / 2);
+  border: 0;
+  color: var(--ink);
+  font-size: clamp(1rem, 0.83rem + 0.6vw, 1.34rem);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.thinking-title:hover {
+  color: var(--ink);
+}
+
+.thinking-stage {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 auto;
+  min-height: 0;
+  container-type: size;
+  overflow: hidden;
+}
+
+.thinking-overview {
+  display: flex;
+  width: 100%;
+  max-width: max(1220px, 96%);
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  row-gap: clamp(14px, 3cqmin, 30px);
+  margin-inline: auto;
+  padding: clamp(4px, 1cqmin, 10px) 14px;
+  overflow: auto;
+}
+
+.thinking-overview[inert] {
+  visibility: hidden;
+}
+
+.thinking-mosaic {
+  --thought-line: 0.75px;
+  --thought-edge: color-mix(in srgb, var(--plum) 55%, var(--line));
+  --thought-fill: color-mix(in srgb, var(--cream) 96%, var(--plum));
+  --thought-shadow: rgb(75 59 78 / 20%);
+  width: 100%;
+  min-height: 0;
+  flex: 0 1 max(24cqw, min(46dvh - 4.5rem, 12rem + 26cqw));
+  margin: 0;
+  margin-block-start: clamp(0px, 12cqh - 80px, 48px);
+  container-type: size;
+}
+
+:root[data-theme="night"] .thinking-mosaic {
+  --thought-line: 1.25px;
+  --thought-edge: #fffdf8;
+  --thought-fill: #f5f1e9;
+  --thought-shadow: rgb(0 0 0 / 48%);
+}
+
+.thinking-mosaic-bubble {
+  /* The panorama is 396 tiles across. Compact viewports zoom out slightly. */
+  --mosaic-tile: clamp(4px, 3px + 0.4cqw, 5.5px);
+  --panorama-width: calc(396 * var(--mosaic-tile));
+  position: relative;
+  isolation: isolate;
+  width: min(100%, var(--panorama-width));
+  height: 100%;
+  margin-inline: auto;
+  container-type: size;
+}
+
+.thinking-mosaic-contour {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(-1px 3px 4px var(--thought-shadow));
+}
+
+.thinking-mosaic-contour svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--thought-fill);
+  stroke: var(--thought-edge);
+  stroke-width: var(--thought-line);
+  mask: radial-gradient(ellipse 38% 54% at 10% 96%, #000 22%, #000e 43%, transparent) no-repeat;
+}
+
+:root[data-theme="night"] .thinking-mosaic-contour svg {
+  fill-opacity: 0.14;
+}
+
+.thinking-mosaic-scene {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  clip-path: url("#thinking-bubble-clip");
+}
+
+.thinking-mosaic-art {
+  position: absolute;
+  /* On short screens crop the foreground to leave sky above the 36 map rows. */
+  bottom: min(0px, 80% - 36 * var(--mosaic-tile));
+  left: 50%;
+  width: var(--panorama-width);
+  height: auto;
+  aspect-ratio: 5544 / 770;
+  background: url("../images/collections/thinking-mosaic-day.webp?v=5") center / 100% 100% no-repeat;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+:root[data-theme="night"] .thinking-mosaic-art {
+  background-image: url("../images/collections/thinking-mosaic-night.webp?v=5");
+}
+
+.thinking-mosaic-trail,
+.thinking-mosaic-trail::after {
+  position: absolute;
+  box-sizing: border-box;
+  border: var(--thought-line) solid var(--thought-edge);
+  border-radius: 55% 45% 48% 52%;
+  box-shadow: 0 2px 3px var(--thought-shadow);
+}
+
+.thinking-mosaic-trail {
+  top: calc(96% + 8px);
+  left: 4.5%;
+  width: clamp(9px, 1vw, 14px);
+  aspect-ratio: 1.4;
+}
+
+.thinking-mosaic-trail::after {
+  top: 115%;
+  right: 120%;
+  width: 55%;
+  aspect-ratio: 1.2;
+  content: "";
+}
+
+.thinking-mosaic-boy {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(26cqh, clamp(44px, 13cqw, 68px));
+  height: auto;
+  opacity: 0.94;
+  transform: translateX(-50%);
+}
+
+:root[data-theme="night"] .thinking-mosaic-boy {
+  filter: invert(0.86);
+}
+
+.thinking-topics {
+  width: 100%;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  justify-content: center;
+  align-items: start;
+  gap: clamp(10px, 2cqh, 20px) clamp(18px, 4cqw, 64px);
+  margin: auto 0;
+  padding: 0;
+}
+
+.thinking-topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  row-gap: clamp(6px, 1.4cqmin, 12px);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.thinking-topic-preview {
+  display: grid;
+  justify-self: center;
+  width: min(max(10rem + 10cqw, 6rem + 18cqw), clamp(48cqh, 37dvh, 52cqh));
+  max-width: 100%;
+  aspect-ratio: 1934 / 1503;
+}
+
+.thinking-topic-preview .collection-card {
+  width: 100%;
+}
+
+.thinking-topic-preview .card-experience {
+  height: 100%;
+  min-height: 0;
+  background-color: transparent;
+}
+
+:root[data-theme="night"] .card-experience::after {
+  filter: invert(0.7);
+}
+
+.thinking-topic-name {
+  color: var(--copy);
+  font-size: clamp(0.85rem, 0.76rem + 0.32cqw, 1rem);
+  line-height: 1.35;
+}
+
+.thinking-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.thinking-topic-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  row-gap: 6px;
+  width: var(--shell-width);
+  height: 100%;
+  margin-inline: auto;
+  padding-block: clamp(8px, 1.5vh, 16px);
+  overflow: auto;
+}
+
+.experience-song {
+  display: grid;
+  width: 100%;
+  align-self: center;
+  justify-items: center;
+  gap: 1rem;
+  margin: 0;
+  color: var(--copy);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.experience-song iframe {
+  width: min(100%, 35rem);
+  height: auto;
+  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+}
+
+.thinking-panel-close {
+  z-index: 2;
+  justify-self: end;
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--cream);
+  font: 0.79rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.thinking-panel-close [aria-hidden="true"] {
+  font-size: 1.05rem;
+}
+
+.thinking-panel-close:hover {
+  border-color: var(--muted);
+}
+
+#human-knowledge {
+  width: var(--shell-width);
+  margin-inline: auto;
+}
+
+#human-knowledge > .thinking-panel-close {
+  position: absolute;
+  top: 4px;
+  right: max(6px, env(safe-area-inset-right));
+}
+
+.knowledge-gallery,
+.knowledge-viewport {
+  position: absolute;
+  inset: 0;
+}
+
+.knowledge-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.knowledge-viewport {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  container-type: size;
+  touch-action: pinch-zoom;
+}
+
+.knowledge-gallery > .knowledge-viewport {
+  grid-area: 1 / 1 / -1 / -1;
+}
+
+/* The network map has labels along its lower edge. Fit it above the source. */
+.knowledge-gallery[data-diagram="web"] > .knowledge-viewport {
+  grid-row-end: 2;
+  bottom: 6px;
+}
+
+#human-knowledge:not(.is-zoomed) .knowledge-gallery {
+  touch-action: pinch-zoom;
+}
+
+.diagram-caption {
+  contain: inline-size;
+  min-width: 0;
+  padding: 2px 4px;
+  text-align: right;
+  font: 400 0.75rem/1.35 system-ui, sans-serif;
+}
+
+.diagram-caption[hidden] {
+  display: none;
+}
+
+.diagram-caption .diagram-source {
+  display: inline-block;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 4px 2px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.knowledge-gallery > .diagram-caption {
+  grid-area: 2 / 1;
+  z-index: 1;
+  margin-right: max(6px, env(safe-area-inset-right));
+  margin-bottom: max(4px, env(safe-area-inset-bottom));
+  /* Leave the centered down arrow's touch target clear, even for wrapped titles. */
+  margin-left: calc(50% + 24px);
+  padding: 0;
+  pointer-events: none;
+}
+
+.knowledge-gallery .diagram-source {
+  padding-inline: 4px;
+  pointer-events: auto;
+}
+
+.diagram-repository {
+  white-space: nowrap;
+}
+
+.diagram-source img {
+  width: 1.05em;
+  height: 1.05em;
+  margin-inline-end: 0.4em;
+  vertical-align: -0.15em;
+}
+
+:root[data-theme="night"] .diagram-source img {
+  filter: brightness(1.55);
+}
+
+.diagram-caption .diagram-source:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.diagram-caption .diagram-source:focus-visible {
+  outline-offset: 0;
+}
+
+.knowledge-diagram {
+  flex: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.knowledge-diagram:focus-visible {
+  outline-offset: -4px;
+}
+
+.knowledge-diagram img {
+  display: block;
+  max-width: 100cqw;
+  max-height: 100cqh;
+  user-select: none;
+}
+
+#human-knowledge:not(.is-zoomed) [data-diagram="web"] .knowledge-diagram img {
+  max-width: 95cqw;
+}
+
+.is-zoomed .knowledge-viewport {
+  touch-action: manipulation;
+}
+
+.is-zoomed .knowledge-diagram {
+  cursor: grab;
+}
+
+.is-zoomed .knowledge-diagram:active {
+  cursor: grabbing;
+}
+
+.is-zoomed .knowledge-diagram img {
+  max-width: none;
+  max-height: none;
+}
+
+:root[data-theme="night"] .knowledge-diagram img[data-day-only] {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.knowledge-arrow {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.knowledge-arrow[hidden],
+.is-zoomed .knowledge-arrow {
+  display: none;
+}
+
+.knowledge-arrow::before {
+  width: 10px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  content: "";
+  transform: rotate(var(--turn));
+  filter: drop-shadow(0 0 2px var(--cream));
+}
+
+.knowledge-arrow:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: radial-gradient(circle, var(--cream) 0 12px, transparent 13px);
+  outline-offset: -6px;
+}
+
+.knowledge-arrow[data-direction="up"],
+.knowledge-arrow[data-direction="down"] {
+  left: 50%;
+  translate: -50% 0;
+}
+
+.knowledge-arrow[data-direction="up"] {
+  --turn: -45deg;
+  top: 0;
+}
+
+.knowledge-arrow[data-direction="down"] {
+  --turn: 135deg;
+  bottom: 0;
+}
+
+.knowledge-arrow[data-direction="left"],
+.knowledge-arrow[data-direction="right"] {
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.knowledge-arrow[data-direction="left"] {
+  --turn: -135deg;
+  left: env(safe-area-inset-left);
+}
+
+.knowledge-arrow[data-direction="right"] {
+  --turn: 45deg;
+  right: env(safe-area-inset-right);
+}
+
+.thinking-book-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  perspective: min(1550px, 185vw);
+  pointer-events: none;
+}
+
+.thinking-book-leaf {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  overflow: hidden;
+  background: #eee6d8;
+  backface-visibility: hidden;
+  animation: 680ms cubic-bezier(0.52, 0.06, 0.22, 1) both;
+}
+
+.thinking-book-leaf::before,
+.thinking-book-leaf::after {
+  position: absolute;
+  inset-block: 0;
+  content: "";
+}
+
+.thinking-book-leaf::before {
+  width: 200%;
+  background: var(--card-art) center 39% / cover no-repeat;
+}
+
+.thinking-book-leaf::after {
+  inset-inline: 0;
+  box-shadow: inset 0 0 42px #28180740;
+}
+
+.leaf-left {
+  left: 0;
+  transform-origin: left center;
+  animation-name: open-book-left;
+}
+
+.leaf-left::before {
+  left: 0;
+}
+
+.leaf-right {
+  right: 0;
+  transform-origin: right center;
+  animation-name: open-book-right;
+}
+
+.leaf-right::before {
+  right: 0;
+}
+
+@keyframes open-book-left {
+  from { transform: rotateY(0); }
+  to { transform: translateX(-8%) rotateY(-100deg); visibility: hidden; }
+}
+
+@keyframes open-book-right {
+  from { transform: rotateY(0); }
+  to { transform: translateX(8%) rotateY(100deg); visibility: hidden; }
+}
+
+@media (max-width: 680px), (max-width: 900px) and (max-height: 500px) and (pointer: coarse) {
+  .knowledge-gallery > .knowledge-viewport {
+    grid-row-end: 2;
+    bottom: 6px;
+  }
+
+  .knowledge-gallery > .diagram-caption {
+    margin-inline: max(4px, env(safe-area-inset-left), env(safe-area-inset-right));
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .knowledge-gallery .diagram-source {
+    padding-block: 5px;
+  }
+
+  @media (orientation: portrait) {
+    #human-knowledge {
+      container-type: size;
+    }
+
+    #human-knowledge:not(.is-zoomed) .knowledge-viewport {
+      /* Mirror the space below the viewport above it so every drawing shares one center. */
+      top: calc(100cqh - 100% + 6px);
+    }
+
+    #human-knowledge:not(.is-zoomed) .diagram-caption {
+      /* Anchor the credit below the drawing and clear the down arrow on shorter screens. */
+      margin-bottom: max(44px, 50cqh - 50cqw - 2lh);
+    }
+  }
+
+  @media (orientation: landscape) {
+    .knowledge-gallery > .knowledge-arrow[data-direction="down"] {
+      grid-row: 1 / 2;
+    }
+  }
+
+  @media (orientation: landscape) and (max-width: 35em) {
+    .knowledge-gallery > .diagram-caption {
+      /* Keep the arrow above the credit in place when a title wraps. */
+      min-height: calc(2lh + 10px);
+      align-content: end;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .thinking-mosaic {
+    flex-shrink: 0;
+  }
+
+  .thinking-topics {
+    grid-template-columns: 75%;
+    row-gap: clamp(28px, 7cqw, 40px);
+  }
+
+  .thinking-topic-preview {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking-book-cover {
+    display: none;
+  }
+}

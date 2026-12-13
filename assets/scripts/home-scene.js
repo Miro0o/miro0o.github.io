@@ -4,6 +4,8 @@
   const diagram = document.getElementById("worldmodel-diagram");
   const map = document.getElementById("ascii-map");
   const footerCompanions = document.querySelector(".footer-companions");
+  const footerCompanionGroup = document.querySelector(".footer-companion-group");
+  const thoughtBubble = document.getElementById("footer-thought");
   const width = 220;
   const height = 64;
   const earth = {
@@ -52,7 +54,7 @@
     earth: "Planet earth. The home of all known life.",
     author: "I am here.",
     self: "Where am I?",
-    worldmodel: "Human is thinking."
+    worldmodel: "Human is gazing..."
   };
   const related = {
     universe: ["universe"],
@@ -738,14 +740,36 @@
     const cell = event.target.closest(".ascii-cell");
     if (cell) activate(cell.dataset.region);
   });
-  footerCompanions.addEventListener("pointerenter", () => activate("worldmodel"));
-  footerCompanions.addEventListener("pointerleave", clear);
-  footerCompanions.addEventListener("focus", () => activate("worldmodel"));
-  footerCompanions.addEventListener("blur", clear);
-  footerCompanions.addEventListener("click", () => activate("worldmodel"));
+  const setThoughtBubbleOpen = (open) => {
+    thoughtBubble.hidden = !open;
+    footerCompanions.setAttribute("aria-expanded", String(open));
+    if (open) activate("worldmodel");
+    else if (activeRegion === "worldmodel") clear();
+  };
+
+  footerCompanionGroup.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "touch") setThoughtBubbleOpen(true);
+  });
+  footerCompanionGroup.addEventListener("pointerleave", () => {
+    if (!footerCompanionGroup.contains(document.activeElement)) setThoughtBubbleOpen(false);
+  });
+  footerCompanionGroup.addEventListener("focusin", () => setThoughtBubbleOpen(true));
+  footerCompanionGroup.addEventListener("focusout", (event) => {
+    if (!footerCompanionGroup.contains(event.relatedTarget) && !footerCompanionGroup.matches(":hover")) {
+      setThoughtBubbleOpen(false);
+    }
+  });
+  footerCompanions.addEventListener("click", () => setThoughtBubbleOpen(true));
+
+  document.addEventListener("pointerdown", (event) => {
+    if (!footerCompanionGroup.contains(event.target)) setThoughtBubbleOpen(false);
+  });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") clear();
+    if (event.key !== "Escape") return;
+    if (thoughtBubble.contains(document.activeElement)) footerCompanions.focus();
+    clear();
+    setThoughtBubbleOpen(false);
   });
   if ("ResizeObserver" in window) {
     new ResizeObserver(fitAsciiMap).observe(diagram);

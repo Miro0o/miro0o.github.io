@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1426" height="1500" viewBox="0 0 770 810" role="img" aria-labelledby="title description">
+  <title id="title">Transformer encoder and decoder</title>
+  <desc id="description">The source and shifted target sequences pass through embeddings and positional encoding. Each encoder layer uses self-attention and a feed-forward network. Each decoder layer adds masked self-attention and cross-attention to the encoder output. Residual paths bypass each sublayer. A final normalization and linear projection produce predictions.</desc>
+  <style>
+    svg {
+      --ink: #151515;
+      --paper: #fff;
+      --norm: #d5e8d4;
+      --norm-line: #82b366;
+      --attention: #dae8fc;
+      --attention-line: #6c8ebf;
+      --masked: #f8cecc;
+      --masked-line: #b85450;
+      --ffn: #fff2cc;
+      --ffn-line: #d6b656;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --ink: #eceeea;
+        --paper: #1c201d;
+        --norm: #29412e;
+        --norm-line: #93be86;
+        --attention: #263b55;
+        --attention-line: #87a7d0;
+        --masked: #533137;
+        --masked-line: #d68f92;
+        --ffn: #493e23;
+        --ffn-line: #d7b864;
+      }
+    }
+    text { fill: var(--ink); font: bold 12px "DejaVu Sans", Arial, sans-serif; text-anchor: middle; }
+    .outline, .wire, .residual { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linejoin: round; }
+    .wire { marker-end: url(#arrow); }
+    .pos, .sum, .projection { fill: var(--paper); stroke: var(--ink); stroke-width: 1.7; }
+    .repeated { fill: none; stroke-width: 1.8; }
+    .residual { stroke-dasharray: 6 4; }
+    .norm { fill: var(--norm); stroke: var(--norm-line); }
+    .attention { fill: var(--attention); stroke: var(--attention-line); }
+    .masked { fill: var(--masked); stroke: var(--masked-line); }
+    .ffn { fill: var(--ffn); stroke: var(--ffn-line); }
+    .norm, .ffn, .attention, .masked { stroke-width: 1.8; }
+    .ports text { font-size: 11px; }
+  </style>
+  <defs>
+    <marker id="arrow" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5" viewBox="0 0 7 7" markerUnits="userSpaceOnUse">
+      <path d="M0 0 7 3.5 0 7 2 3.5Z" fill="var(--ink)"/>
+    </marker>
+    <g id="add">
+      <ellipse class="sum" rx="12.5" ry="11"/>
+      <text y="4">+</text>
+    </g>
+    <g id="position">
+      <circle class="pos" r="11.5"/>
+      <path class="outline" d="M-11 0 C-9-8 -3-8 0 0 S8 8 11 0"/>
+    </g>
+    <g id="normalization">
+      <rect class="norm" x="-55.5" y="-11" width="111" height="22" rx="3"/>
+      <text y="4">Norm</text>
+    </g>
+    <g id="feed-forward">
+      <rect class="ffn" x="-55.5" y="-22.5" width="111" height="45" rx="7"/>
+      <text y="-2">Feed-Forward</text><text y="12">Network</text>
+    </g>
+    <g id="embeddings">
+      <rect class="projection" x="-55.5" y="-19.5" width="111" height="39" rx="5"/>
+      <text y="-2">Embeddings/</text><text y="12">Projections</text>
+    </g>
+    <g id="self-inputs" class="ports">
+      <path class="outline" d="M0 26 V10 M0 21 Q0 16 -5 16 H-22 Q-28 16 -28 10 M0 21 Q0 16 5 16 H22 Q28 16 28 10"/>
+      <path class="wire" d="M-28 0 V-11"/>
+      <path class="wire" d="M0 0 V-11"/>
+      <path class="wire" d="M28 0 V-11"/>
+      <text x="-28" y="9">V</text><text y="9">K</text><text x="28" y="9">Q</text>
+    </g>
+  </defs>
+  <!-- An encoder stack and a decoder stack, with a residual path around each sublayer. -->
+  <rect class="repeated" stroke="#d6a100" x="202" y="321" width="156" height="335" rx="23"/>
+  <rect class="repeated" stroke="var(--norm-line)" x="405.5" y="120.5" width="162" height="535" rx="24"/>
+  <g class="residual">
+    <rect x="207.5" y="477" width="145" height="173" rx="20"/>
+    <rect x="207.5" y="326.5" width="145" height="150.5" rx="20"/>
+    <rect x="414" y="460.5" width="145" height="189.5" rx="20"/>
+    <rect x="414" y="277" width="145" height="183.5" rx="20"/>
+    <rect x="414" y="126" width="145" height="151" rx="20"/>
+  </g>
+  <text x="168.5" y="475">Nx</text><text x="168.5" y="489">"Layers"</text>
+  <text x="599" y="475">Nx</text><text x="599" y="489">"Layers"</text>
+  <!-- Source sequence, encoder, and keys/values sent to decoder cross-attention. -->
+  <g transform="translate(274.5 0)">
+    <text y="789">Source Sequence</text>
+    <path class="wire" d="M0 773 V757"/>
+    <path class="wire" d="M0 716 V695"/>
+    <path class="wire" d="M0 672 V628"/>
+    <path class="wire" d="M0 521 V505"/>
+    <path class="wire" d="M0 482 V456"/>
+    <path class="wire" d="M0 431 V417"/>
+    <path class="wire" d="M0 371 V355"/>
+    <path class="wire" d="M0 332 V306"/>
+    <path class="wire" d="M0 644 H61 Q67 644 67 638 V500 Q67 494 61 494 H13"/>
+    <path class="wire" d="M0 472 H61 Q67 472 67 466 V349.5 Q67 343.5 61 343.5 H13"/>
+    <path class="wire" d="M-37.5 683 H-13"/>
+    <use href="#embeddings" y="736.5"/>
+    <use href="#position" x="-49.5" y="683"/>
+    <use href="#add" y="683"/>
+    <use href="#normalization" y="616.5"/>
+    <path class="outline" d="M0 605.5 V604"/>
+    <use href="#self-inputs" y="578"/>
+    <rect class="attention" x="-55.5" y="522" width="111" height="44.5" rx="7"/>
+    <text y="542">Multi-Headed</text><text y="556">Self-Attention</text>
+    <use href="#add" y="494"/>
+    <use href="#normalization" y="444"/>
+    <use href="#feed-forward" y="393.5"/>
+    <use href="#add" y="343.5"/>
+    <use href="#normalization" y="293.5"/>
+  </g>
+  <text x="174" y="681.5">Positional</text><text x="174" y="695.5">Encoding</text>
+  <path class="wire" d="M274.5 282 V271.5 Q274.5 265.5 280.5 265.5 H374.5 Q380.5 265.5 380.5 271.5 V393 Q380.5 399 386.5 399 H402"/>
+  <path class="outline" d="M401 399 H447 Q453 399 453 390 M447 399 H475 Q481 399 481 390"/>
+  <!-- Shifted target sequence and the three decoder sublayers. -->
+  <g transform="translate(481 0)">
+    <text y="787">Shifted</text><text y="801">Target Sequence</text>
+    <path class="wire" d="M0 773 V757"/>
+    <path class="wire" d="M0 716 V695"/>
+    <path class="wire" d="M0 672 V626"/>
+    <path class="wire" d="M0 504 V488.5"/>
+    <path class="wire" d="M0 466.5 V439"/>
+    <path class="wire" d="M0 321 V305"/>
+    <path class="wire" d="M0 282 V255"/>
+    <path class="wire" d="M0 232 V216"/>
+    <path class="wire" d="M0 170 V154"/>
+    <path class="wire" d="M0 132 V105"/>
+    <path class="wire" d="M0 81.5 V66"/>
+    <path class="wire" d="M0 42 V27"/>
+    <path class="wire" d="M0 644 H61 Q67 644 67 638 V483.5 Q67 477.5 61 477.5 H13"/>
+    <path class="wire" d="M0 454.5 H61 Q67 454.5 67 448.5 V299.5 Q67 293.5 61 293.5 H13"/>
+    <path class="wire" d="M0 271 H61 Q67 271 67 265 V149 Q67 143 61 143 H13"/>
+    <path class="wire" d="M37.5 683 H13"/>
+    <use href="#embeddings" y="736.5"/>
+    <use href="#position" x="49.5" y="683"/>
+    <use href="#add" y="683"/>
+    <use href="#normalization" y="614"/>
+    <path class="outline" d="M0 603 V598"/>
+    <use href="#self-inputs" y="572"/>
+    <rect class="masked" x="-55.5" y="505" width="111" height="56" rx="8"/>
+    <text y="525">Masked</text><text y="539">Multi-Headed</text><text y="553">Self-Attention</text>
+    <use href="#add" y="477.5"/>
+    <use href="#normalization" y="427.5"/>
+    <path class="outline" d="M0 416.5 V411 Q0 405 6 405 H22 Q28 405 28 399 V390"/>
+    <g class="ports">
+      <path class="wire" d="M-28 378 V367"/>
+      <path class="wire" d="M0 378 V367"/>
+      <path class="wire" d="M28 378 V367"/>
+      <text x="-28" y="388">V</text><text y="388">K</text><text x="28" y="388">Q</text>
+    </g>
+    <rect class="attention" x="-55.5" y="321" width="111" height="44.5" rx="7"/>
+    <text y="341">Multi-Headed</text><text y="355">Cross-Attention</text>
+    <use href="#add" y="293.5"/>
+    <use href="#normalization" y="243"/>
+    <use href="#feed-forward" y="193"/>
+    <use href="#add" y="143"/>
+    <use href="#normalization" y="93"/>
+    <rect class="projection" x="-55.5" y="42.5" width="111" height="22.5" rx="3"/>
+    <text y="58.5">Linear</text><text y="19.5">Predictions</text>
+  </g>
+  <text x="581" y="681.5">Positional</text><text x="581" y="695.5">Encoding</text>
+</svg>

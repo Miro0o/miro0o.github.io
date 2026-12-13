@@ -74,4 +74,11 @@
     applyTheme("system");
     updateControls();
   });
+
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      applyTheme(readPreference());
+      updateControls();
+    }
+  });
 })();

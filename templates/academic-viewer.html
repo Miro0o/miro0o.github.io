@@ -1,0 +1,13 @@
+<dialog id="academic-image-viewer" class="academic-viewer" aria-label="Image viewer" aria-describedby="academic-viewer-image academic-viewer-credit">
+  <form class="academic-viewer-actions" method="dialog">
+    <button class="thinking-panel-close" type="button" data-viewer-zoom>Actual size</button>
+    <button class="thinking-panel-close" type="submit" aria-label="Close image viewer" autofocus>Close <span aria-hidden="true">×</span></button>
+  </form>
+  <div class="knowledge-viewport">
+    <button class="knowledge-diagram" type="button" aria-label="Zoom image" aria-pressed="false">
+      <img id="academic-viewer-image" alt="" draggable="false">
+    </button>
+  </div>
+  <div class="diagram-caption" hidden></div>
+  <blockquote id="academic-viewer-credit" hidden></blockquote>
+</dialog>

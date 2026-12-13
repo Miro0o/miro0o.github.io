@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Human knowledge and individual experience.">
+  <title>Yiqing Sun - Human Thinking</title>
+  <script src="assets/scripts/theme-switcher.js?v=34aad13ac7"></script>
+  <link rel="stylesheet" href="assets/styles/base-home.css?v=e8f497b830">
+  <link rel="stylesheet" href="assets/styles/site-shell-worldmodel.css?v=f7cf183699">
+  <link rel="stylesheet" href="assets/styles/collection.css?v=367f8fdab9">
+  <script src="assets/scripts/nav-menu.js" defer></script>
+  <script src="assets/scripts/diagram-zoom.js?v=4575c08a93" defer></script>
+  <script src="assets/scripts/diagram-sources.js" defer></script>
+  <script src="assets/scripts/thinking-accordion.js?v=f091fd7a18" defer></script>
+</head>
+<body class="worldmodel-page thinking-page">
+  <svg class="sr-only" aria-hidden="true" focusable="false">
+    <filter id="cover-mosaic" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.65" edgeMode="duplicate" result="averaged-art"/>
+      <!-- Take one sample per six-pixel cell and expand it to a five-pixel tile. -->
+      <feFlood x="2" y="2" width="1" height="1" flood-color="white" result="sample"/>
+      <feOffset in="sample" x="0" y="0" width="6" height="6" result="cell"/>
+      <feTile in="cell" result="grid"/>
+      <feComposite in="averaged-art" in2="grid" operator="in" result="samples"/>
+      <feMorphology in="samples" operator="dilate" radius="2"/>
+    </filter>
+  </svg>
+  <div class="page">
+    <header class="masthead worldmodel-header thinking-masthead">
+      <nav class="masthead-primary" aria-label="Primary">
+        <a class="home-link" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-5.75v-6.5h-5.5V21H3.5a.5.5 0 0 1-.5-.5v-9.7Z"/></svg></a>
+        <a href="worldmodel.html">Knowledge</a>
+      </nav>
+      <h1 class="worldmodel-header-title thinking-title">What are humans thinking?</h1>
+      <nav class="masthead-actions" aria-label="Personal and display settings">
+        <details class="nav-menu">
+          <summary><span class="about-wide">About Me</span><span class="about-compact">About</span></summary>
+          <div class="nav-submenu">
+            <a href="academic.html">Academic</a>
+            <a href="personal-life.html">Life</a>
+          </div>
+        </details>
+        <details class="theme-switcher" data-theme-switcher>
+          <summary aria-label="Theme: System theme"><span class="theme-icon" aria-hidden="true"></span></summary>
+          <div class="theme-options" role="radiogroup" aria-label="Theme">
+            <button type="button" role="radio" data-theme-option="day">Day theme</button>
+            <button type="button" role="radio" data-theme-option="night">Night theme</button>
+            <button type="button" role="radio" data-theme-option="system">System theme</button>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <main class="worldmodel-main thinking-main">
+      <div class="thinking-stage">
+        <div class="thinking-overview">
+          <figure class="thinking-mosaic" role="img" aria-label="A thought bubble encloses a mosaic of a seated person, distant stars, and Earth dotted with glowing cities.">
+            <div class="thinking-mosaic-bubble">
+              <span class="thinking-mosaic-contour" aria-hidden="true">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                  <clipPath id="thinking-bubble-clip" clipPathUnits="objectBoundingBox" transform="scale(0.01)">
+                    <path id="thinking-bubble-shape" vector-effect="non-scaling-stroke"
+                      d="M 0 0 H 100 V 100 H 44
+                         C 40 100 38 100 36 97.5
+                         C 32.5 100.5 25.5 101 21.5 97.7
+                         C 18 101.5 11.5 100 9.5 94.5
+                         C 6 98.5 1.7 97 1.7 88.5
+                         C 0 87 0 77 0.9 71
+                         C 0 66.5 0 60 1.8 56
+                         C 0.4 51 0 46 0 39 Z"/>
+                  </clipPath>
+                  <use href="#thinking-bubble-shape"/>
+                </svg>
+              </span>
+              <div class="thinking-mosaic-scene">
+                <span class="thinking-mosaic-art" aria-hidden="true"></span>
+                <img class="thinking-mosaic-boy" src="assets/images/collections/thinking-mosaic-person.webp?v=2" width="240" height="252" alt="">
+              </div>
+              <span class="thinking-mosaic-trail" aria-hidden="true"></span>
+            </div>
+          </figure>
+          <div class="collection-deck thinking-topics">
+            <button class="thinking-topic" type="button" id="knowledge-card" aria-expanded="false" aria-controls="human-knowledge">
+              <span class="thinking-topic-preview">
+                <span class="collection-card card-knowledge" aria-hidden="true"></span>
+              </span>
+              <span class="thinking-topic-name" id="knowledge-title">Human Knowledge</span>
+            </button>
+            <button class="thinking-topic" type="button" id="experience-card" aria-expanded="false" aria-controls="individual-experience">
+              <span class="thinking-topic-preview" aria-hidden="true">
+                <span class="collection-card card-experience"></span>
+              </span>
+              <span class="thinking-topic-name" id="experience-title">Individual Experience</span>
+            </button>
+          </div>
+        </div>
+        <section class="thinking-panel card-knowledge" id="human-knowledge" aria-labelledby="knowledge-title" hidden>
+          <button class="thinking-panel-close" type="button" aria-label="Close Human Knowledge"><span class="knowledge-close-label">Close</span> <span aria-hidden="true">×</span></button>
+          <div class="knowledge-gallery">
+            <div class="knowledge-viewport">
+              <button class="knowledge-diagram" type="button" aria-pressed="false" aria-label="Zoom Universe &amp; Human Intelligence">
+                <img loading="lazy" src="assets/images/collections/universe_outline.excalidraw.svg?v=3#artwork" data-night-src="assets/images/collections/universe_outline-night.excalidraw.svg?v=3#artwork" draggable="false" alt="Universe &amp; Human Intelligence, a concept map in Chinese connecting existence and cognition with individual and societal development.">
+              </button>
+            </div>
+            <button class="knowledge-arrow" type="button" data-direction="up" aria-keyshortcuts="ArrowUp" aria-label="View Human and Knowledge"></button>
+            <button class="knowledge-arrow" type="button" data-direction="left" aria-keyshortcuts="ArrowLeft" aria-label="View Computer Architecture and Computer Science"></button>
+            <button class="knowledge-arrow" type="button" data-direction="right" aria-keyshortcuts="ArrowRight" aria-label="View AI Layer"></button>
+            <button class="knowledge-arrow" type="button" data-direction="down" aria-keyshortcuts="ArrowDown" aria-label="View Computer Science and Intelligence"></button>
+            <div class="diagram-caption" hidden></div>
+            <span class="sr-only" role="status"></span>
+          </div>
+          <div class="thinking-book-cover" aria-hidden="true">
+            <div class="thinking-book-leaf leaf-left"></div>
+            <div class="thinking-book-leaf leaf-right"></div>
+          </div>
+        </section>
+        <section class="thinking-panel card-experience" id="individual-experience" aria-labelledby="experience-title" hidden>
+          <div class="thinking-topic-content">
+            <button class="thinking-panel-close" type="button" aria-label="Close Individual Experience">Close <span aria-hidden="true">×</span></button>
+            <figure class="experience-song">
+              <template>
+                <iframe title="Life Goes On by 2Pac on YouTube" width="560" height="315"
+                  src="https://www.youtube.com/embed/ubu0qV4btQI?si=WWknMQ7hKn9E_fUc"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </template>
+              <figcaption>the real life. feel free to do anything and live the life to the fullest.</figcaption>
+            </figure>
+          </div>
+          <div class="thinking-book-cover" aria-hidden="true">
+            <div class="thinking-book-leaf leaf-left"></div>
+            <div class="thinking-book-leaf leaf-right"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="worldmodel-footer">
+      <span>© 2022–2026 <span class="footer-credit">· Made with <a class="footer-codex-link" href="https://openai.com/codex/">Codex</a></span></span>
+      <div class="elsewhere" aria-label="Elsewhere">
+        <a href="https://github.com/Miro0o">GitHub</a>
+        <a href="https://twitter.com/mir0sun">X</a>
+        <a href="https://instagram.com/miro0ooo0">Instagram</a>
+      </div>
+    </footer>
+  </div>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"b196e77f3d9147ad9a3a8771511d6c46"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

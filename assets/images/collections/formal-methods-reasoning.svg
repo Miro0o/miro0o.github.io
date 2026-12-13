@@ -1,0 +1,130 @@
+<svg aria-roledescription="flowchart-v2" role="img" aria-labelledby="flow-title flow-desc" viewBox="-4 -4 1332.3125 88.7796859741211" height="120" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="1800" id="formal-methods-workflow">
+<title id="flow-title">Formal methods: from a semantic problem to a semantic guarantee</title>
+<desc id="flow-desc">Formalization, mechanical reasoning, and sound interpretation connect the four stages.</desc>
+<style>#formal-methods-workflow{font-family:Arial,Helvetica,sans-serif;font-size:16px;fill:var(--ink);}#formal-methods-workflow .error-icon{fill:hsl(232.5, 25%, 98.7254901961%);}#formal-methods-workflow .error-text{fill:rgb(4.0624999999, 3.8593749999, 2.4375);stroke:rgb(4.0624999999, 3.8593749999, 2.4375);}#formal-methods-workflow .edge-thickness-normal{stroke-width:1px;}#formal-methods-workflow .edge-thickness-thick{stroke-width:3.5px;}#formal-methods-workflow .edge-pattern-solid{stroke-dasharray:0;}#formal-methods-workflow .edge-thickness-invisible{stroke-width:0;fill:none;}#formal-methods-workflow .edge-pattern-dashed{stroke-dasharray:3;}#formal-methods-workflow .edge-pattern-dotted{stroke-dasharray:2;}#formal-methods-workflow .marker{fill:var(--line);stroke:var(--line);}#formal-methods-workflow .marker.cross{stroke:var(--line);}#formal-methods-workflow svg{font-family:Arial,Helvetica,sans-serif;font-size:16px;}#formal-methods-workflow p{margin:0;}#formal-methods-workflow .label{font-family:Arial,Helvetica,sans-serif;color:var(--ink);}#formal-methods-workflow .cluster-label text{fill:rgb(4.0624999999, 3.8593749999, 2.4375);}#formal-methods-workflow .cluster-label span{color:rgb(4.0624999999, 3.8593749999, 2.4375);}#formal-methods-workflow .cluster-label span p{background-color:transparent;}#formal-methods-workflow .label text,#formal-methods-workflow span{fill:var(--ink);color:var(--ink);}#formal-methods-workflow .node rect,#formal-methods-workflow .node circle,#formal-methods-workflow .node ellipse,#formal-methods-workflow .node polygon,#formal-methods-workflow .node path{fill:var(--panel);stroke:var(--border);stroke-width:1px;}#formal-methods-workflow .rough-node .label text,#formal-methods-workflow .node .label text,#formal-methods-workflow .image-shape .label,#formal-methods-workflow .icon-shape .label{text-anchor:middle;}#formal-methods-workflow .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#formal-methods-workflow .rough-node .label,#formal-methods-workflow .node .label,#formal-methods-workflow .image-shape .label,#formal-methods-workflow .icon-shape .label{text-align:center;}#formal-methods-workflow .node.clickable{cursor:pointer;}#formal-methods-workflow .root .anchor path{fill:var(--line)!important;stroke-width:0;stroke:var(--line);}#formal-methods-workflow .arrowheadPath{fill:#0b0b0b;}#formal-methods-workflow .edgePath .path{stroke:var(--line);stroke-width:2.0px;}#formal-methods-workflow .flowchart-link{stroke:var(--line);fill:none;}#formal-methods-workflow .edgeLabel{background-color:var(--paper);text-align:center;}#formal-methods-workflow .edgeLabel p{background-color:var(--paper);}#formal-methods-workflow .edgeLabel rect{opacity:0.5;background-color:var(--paper);fill:var(--paper);}#formal-methods-workflow .labelBkg{background-color:var(--paper);}#formal-methods-workflow .cluster rect{fill:hsl(232.5, 25%, 98.7254901961%);stroke:hsl(232.5, 0%, 88.7254901961%);stroke-width:1px;}#formal-methods-workflow .cluster text{fill:rgb(4.0624999999, 3.8593749999, 2.4375);}#formal-methods-workflow .cluster span{color:rgb(4.0624999999, 3.8593749999, 2.4375);}#formal-methods-workflow div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:Arial,Helvetica,sans-serif;font-size:12px;background:hsl(232.5, 25%, 98.7254901961%);border:1px solid hsl(232.5, 0%, 88.7254901961%);border-radius:2px;pointer-events:none;z-index:100;}#formal-methods-workflow .flowchartTitleText{text-anchor:middle;font-size:18px;fill:var(--ink);}#formal-methods-workflow rect.text{fill:none;stroke-width:0;}#formal-methods-workflow .icon-shape,#formal-methods-workflow .image-shape{background-color:var(--paper);text-align:center;}#formal-methods-workflow .icon-shape p,#formal-methods-workflow .image-shape p{background-color:var(--paper);padding:2px;}#formal-methods-workflow .icon-shape rect,#formal-methods-workflow .image-shape rect{opacity:0.5;background-color:var(--paper);fill:var(--paper);}#formal-methods-workflow :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}
+:root { --ink: #292d29; --line: #647065; --border: #91948a; --panel: #f3f2eb; --paper: #fffdf8; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e7ebe6; --line: #a6b2a6; --border: #838e82; --panel: #273029; --paper: #1a1f1b; } }
+#formal-methods-workflow .edgeLabel rect { opacity: 1; }
+</style>
+<g>
+<marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="formal-methods-workflow_flowchart-v2-pointEnd">
+<path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z">
+</path>
+</marker>
+<marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="formal-methods-workflow_flowchart-v2-pointStart">
+<path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z">
+</path>
+</marker>
+<marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="formal-methods-workflow_flowchart-v2-circleEnd">
+<circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5">
+</circle>
+</marker>
+<marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="formal-methods-workflow_flowchart-v2-circleStart">
+<circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5">
+</circle>
+</marker>
+<marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="formal-methods-workflow_flowchart-v2-crossEnd">
+<path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9">
+</path>
+</marker>
+<marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="formal-methods-workflow_flowchart-v2-crossStart">
+<path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9">
+</path>
+</marker>
+<g class="root">
+<g class="clusters">
+</g>
+<g class="edgePaths">
+<path marker-end="url(#formal-methods-workflow_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M196.953,40.39L209.456,40.39C221.958,40.39,246.964,40.39,265.717,40.39C284.471,40.39,296.974,40.39,308.81,40.39C320.646,40.39,331.815,40.39,337.4,40.39L342.984,40.39">
+</path>
+<path marker-end="url(#formal-methods-workflow_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M535.938,40.39L553.409,40.39C570.88,40.39,605.823,40.39,632.03,40.39C658.237,40.39,675.708,40.39,692.513,40.39C709.318,40.39,725.456,40.39,733.525,40.39L741.594,40.39">
+</path>
+<path marker-end="url(#formal-methods-workflow_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_C_D_2" d="M914.984,40.39L931.493,40.39C948.003,40.39,981.021,40.39,1005.785,40.39C1030.548,40.39,1047.057,40.39,1062.9,40.39C1078.742,40.39,1093.918,40.39,1101.506,40.39L1109.094,40.39">
+</path>
+</g>
+<g class="edgeLabels">
+<g transform="translate(271.96875, 40.38984298706055)" class="edgeLabel">
+<g transform="translate(-50.015625, -10.5)" class="label">
+<g>
+<rect height="21" width="100.03125" y="0" x="-2" style="" class="background">
+</rect>
+<text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Formalization</tspan></tspan></text>
+</g>
+</g>
+</g>
+<g transform="translate(640.765625, 40.38984298706055)" class="edgeLabel">
+<g transform="translate(-79.828125, -10.68359375)" class="label">
+<g>
+<rect height="21.3671875" width="159.65625" y="0" x="-2" style="" class="background">
+</rect>
+<text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Mechanical</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> reasoning</tspan></tspan></text>
+</g>
+</g>
+</g>
+<g transform="translate(1014.0390625, 40.38984298706055)" class="edgeLabel">
+<g transform="translate(-74.0546875, -10.58984375)" class="label">
+<g>
+<rect height="21.1796875" width="148.109375" y="0" x="-2" style="" class="background">
+</rect>
+<text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Sound</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> interpretation</tspan></tspan></text>
+</g>
+</g>
+</g>
+</g>
+<g class="nodes">
+<g transform="translate(102.4765625, 40.38984298706055)" id="flowchart-A-0" class="node default">
+<rect height="47.1796875" width="188.953125" y="-23.58984375" x="-94.4765625" style="" class="basic label-container">
+</rect>
+<g transform="translate(0, -8.58984375)" style="" class="label">
+<rect>
+</rect>
+<g>
+<rect style="stroke: none" class="background">
+</rect>
+<text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Semantic</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> problem</tspan></tspan></text>
+</g>
+</g>
+</g>
+<g transform="translate(441.4609375, 40.38984298706055)" id="flowchart-B-1" class="node default">
+<rect height="64.7796859741211" width="188.953125" y="-32.38984298706055" x="-94.4765625" style="" class="basic label-container">
+</rect>
+<g transform="translate(0, -17.389842987060547)" style="" class="label">
+<rect>
+</rect>
+<g>
+<rect style="stroke: none" class="background">
+</rect>
+<text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Formal</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> model</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> and</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">specification</tspan></tspan></text>
+</g>
+</g>
+</g>
+<g transform="translate(830.2890625, 40.38984298706055)" id="flowchart-C-2" class="node default">
+<rect height="47.3671875" width="169.390625" y="-23.68359375" x="-84.6953125" style="" class="basic label-container">
+</rect>
+<g transform="translate(0, -8.68359375)" style="" class="label">
+<rect>
+</rect>
+<g>
+<rect style="stroke: none" class="background">
+</rect>
+<text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Proof</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> /</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> analysis</tspan></tspan></text>
+</g>
+</g>
+</g>
+<g transform="translate(1214.703125, 40.38984298706055)" id="flowchart-D-3" class="node default">
+<rect height="47.3671875" width="203.21875" y="-23.68359375" x="-101.609375" style="" class="basic label-container">
+</rect>
+<g transform="translate(0, -8.68359375)" style="" class="label">
+<rect>
+</rect>
+<g>
+<rect style="stroke: none" class="background">
+</rect>
+<text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Semantic</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> guarantee</tspan></tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>
