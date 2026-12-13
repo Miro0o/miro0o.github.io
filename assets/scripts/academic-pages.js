@@ -34,7 +34,6 @@
   const questions = [...page.querySelectorAll(".study-question")];
   let panels = history.state?.academicPanels || {};
   let arrival;
-  let swipeNavigation = false;
   try {
     const turn = JSON.parse(sessionStorage.getItem(transferKey));
     sessionStorage.removeItem(transferKey);
@@ -64,7 +63,7 @@
     savePanels();
     try {
       sessionStorage.setItem(transferKey, JSON.stringify({
-        to: arrow.href, focus: reverse[arrow.dataset.direction], pointer: event.detail > 0 || swipeNavigation, panels
+        to: arrow.href, focus: reverse[arrow.dataset.direction], pointer: event.detail > 0, panels
       }));
     } catch { /* Follow the link normally. */ }
   });
@@ -105,6 +104,17 @@
     return region && region.scrollWidth > region.clientWidth;
   };
 
+  const touchPointer = window.matchMedia("(pointer: coarse)");
+  for (const arrow of page.querySelectorAll(".knowledge-arrow[aria-keyshortcuts]")) {
+    const shortcut = arrow.getAttribute("aria-keyshortcuts");
+    const updateShortcut = () => {
+      if (touchPointer.matches) arrow.removeAttribute("aria-keyshortcuts");
+      else arrow.setAttribute("aria-keyshortcuts", shortcut);
+    };
+    updateShortcut();
+    touchPointer.addEventListener("change", updateShortcut);
+  }
+
   // The original arrow buttons also activated on Space release.
   page.addEventListener("keyup", (event) => {
     if (event.key !== " " || !event.target.matches("a.knowledge-arrow")) return;
@@ -124,46 +134,8 @@
     if (event.key === "ArrowUp" && document.scrollingElement.scrollTop > 1) return;
     if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && canScrollHorizontally(event.target)) return;
     const arrow = arrowFor(event.key.slice(5).toLowerCase());
-    if (!arrow) return;
+    if (!arrow?.hasAttribute("aria-keyshortcuts")) return;
     event.preventDefault();
     arrow.click();
   });
-
-  let swipe = null;
-  main.addEventListener("touchstart", (event) => {
-    const touch = event.touches[0];
-    const { scrollTop, scrollHeight, clientHeight } = document.scrollingElement;
-    swipe = event.touches.length === 1 && !canScrollHorizontally(event.target) ? {
-      x: touch.clientX,
-      y: touch.clientY,
-      atTop: scrollTop <= 1,
-      atBottom: scrollTop + clientHeight >= scrollHeight - 1
-    } : null;
-  }, { passive: true });
-
-  const swipeArrow = (touch, threshold) => {
-    if (!swipe) return null;
-    const dx = touch.clientX - swipe.x;
-    const dy = touch.clientY - swipe.y;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < threshold) return null;
-    if (Math.abs(dx) > Math.abs(dy)) return arrowFor(dx > 0 ? "right" : "left");
-    // Let the document scroll when there is more text in the swipe direction.
-    if (dy > 0) return swipe.atTop ? arrowFor("down") : null;
-    return swipe.atBottom ? arrowFor("up") : null;
-  };
-
-  main.addEventListener("touchmove", (event) => {
-    if (event.touches.length !== 1) swipe = null;
-    if (event.cancelable && swipeArrow(event.touches[0], 6)) event.preventDefault();
-  }, { passive: false });
-  main.addEventListener("touchcancel", () => { swipe = null; });
-  main.addEventListener("touchend", (event) => {
-    const arrow = swipeArrow(event.changedTouches[0], 40);
-    swipe = null;
-    if (!arrow) return;
-    if (event.cancelable) event.preventDefault();
-    swipeNavigation = true;
-    arrow.click();
-    swipeNavigation = false;
-  }, { passive: false });
 })();

@@ -750,7 +750,9 @@
   footerCompanionGroup.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "touch") setThoughtBubbleOpen(true);
   });
-  footerCompanionGroup.addEventListener("pointerleave", () => {
+  footerCompanionGroup.addEventListener("pointerleave", (event) => {
+    // Lifting a finger can fire pointerleave before the bubble link receives its click.
+    if (event.pointerType === "touch") return;
     if (!footerCompanionGroup.contains(document.activeElement)) setThoughtBubbleOpen(false);
   });
   footerCompanionGroup.addEventListener("focusin", () => setThoughtBubbleOpen(true));
