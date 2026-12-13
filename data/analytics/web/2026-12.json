@@ -96,6 +96,28 @@
           "visits": 1
         }
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "pageViews": 7,
+      "visits": 1,
+      "countries": [
+        {
+          "code": "HK",
+          "pageViews": 5,
+          "visits": 1
+        },
+        {
+          "code": "JP",
+          "pageViews": 1,
+          "visits": 0
+        },
+        {
+          "code": "SG",
+          "pageViews": 1,
+          "visits": 0
+        }
+      ]
     }
   ]
 }
