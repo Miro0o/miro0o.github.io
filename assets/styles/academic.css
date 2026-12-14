@@ -697,41 +697,17 @@ html:has(.academic-viewer[open]) {
     background: var(--cream);
   }
 
-  #academic-right:not([hidden]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+  #academic-right .study-part {
+    display: block;
+    padding-top: 0;
+    border-top: 0;
   }
 
-  #academic-right .study-intro {
-    grid-area: 1 / 1;
+  #academic-right .study-part > header {
+    margin-top: 0;
   }
 
   #academic-right :is(.study-question, .study-notes [id]) {
     scroll-margin-block-start: var(--study-anchor-offset, 0px);
-  }
-
-  /* Keep both group headers in one sticky row for the full length of the notes. */
-  #academic-right .study-part > header {
-    grid-area: 2 / 1;
-  }
-
-  #academic-right .study-part > header:not(:has([data-source-for]:not([hidden]))) {
-    display: none;
-  }
-
-  .study-part-sources {
-    /* Allow a two-line citation without moving the notes when the link changes. */
-    font: 400 0.78rem/1.35 system-ui, sans-serif;
-    min-block-size: calc(2lh + 16px);
-  }
-
-  #academic-right .study-questions {
-    grid-column: 1;
-  }
-
-  #academic-right .study-part + .study-part > .study-questions {
-    margin-top: 32px;
-    padding-top: 18px;
-    border-top: 1px solid var(--line);
   }
 }

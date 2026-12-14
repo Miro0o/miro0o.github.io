@@ -6,13 +6,6 @@
   }));
   let activeTopic = topics[0];
 
-  const showSource = (topic) => {
-    if (topic === activeTopic) return;
-    activeTopic.source.hidden = true;
-    topic.source.hidden = false;
-    activeTopic = topic;
-  };
-
   const updateReadingSource = () => {
     const height = window.innerHeight;
     const remaining = document.scrollingElement.scrollHeight - window.scrollY - height;
@@ -23,7 +16,15 @@
       if (topic.section.getBoundingClientRect().top > readingLine) break;
       current = topic;
     }
-    showSource(current);
+    if (current === activeTopic) return;
+
+    // Keep the topic at the reading line when the sticky header changes height.
+    const previousTop = current.section.getBoundingClientRect().top;
+    activeTopic.source.hidden = true;
+    current.source.hidden = false;
+    activeTopic = current;
+    const shift = current.section.getBoundingClientRect().top - previousTop;
+    if (Math.abs(shift) >= 1) window.scrollBy(0, shift);
   };
 
   function followReadingFragment() {
@@ -32,25 +33,25 @@
     if (!part) return;
     const header = part.querySelector("header");
     const section = target.closest(".study-question") || part.querySelector(".study-question");
-    const topic = topics.find(item => item.section === section);
-    if (!topic) return;
+    if (!topics.some(topic => topic.section === section)) return;
     section.open = true;
-    showSource(topic);
-    // The compact layout stacks both sticky headers in one grid cell. Scroll
-    // the actual notes into view, leaving the selected header above them.
-    const inset = header.offsetHeight + (parseFloat(getComputedStyle(header).top) || 0) + 8;
-    masterPage.style.setProperty("--study-anchor-offset", inset + "px");
-    (header.contains(target) ? section : target).scrollIntoView();
+
+    const scrollTarget = header.contains(target) ? section : target;
+    const stickyTop = parseFloat(getComputedStyle(header).top) || 0;
+    // Leave room for the sticky header above a linked note on mobile.
+    const scrollToTarget = () => {
+      masterPage.style.setProperty("--study-anchor-offset", (header.offsetHeight + stickyTop + 8) + "px");
+      scrollTarget.scrollIntoView();
+    };
+    const previousHeight = header.offsetHeight;
+    scrollToTarget();
+    updateReadingSource();
+    if (header.offsetHeight !== previousHeight) scrollToTarget();
   }
 
-  for (const topic of topics) {
-    topic.section.addEventListener("focusin", () => showSource(topic));
-    topic.section.querySelector("summary").addEventListener("click", () => showSource(topic));
-  }
   window.addEventListener("scroll", updateReadingSource, { passive: true });
   window.addEventListener("resize", updateReadingSource);
 
-  document.querySelector(".study-back-to-top").addEventListener("click", updateReadingSource);
   window.addEventListener("hashchange", followReadingFragment);
   window.addEventListener("pageshow", event => {
     if (!event.persisted) followReadingFragment();

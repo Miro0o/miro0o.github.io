@@ -153,9 +153,14 @@
   --thought-edge: color-mix(in srgb, var(--plum) 55%, var(--line));
   --thought-fill: color-mix(in srgb, var(--cream) 96%, var(--plum));
   --thought-shadow: rgb(75 59 78 / 20%);
+  --trail-width: clamp(9px, 1vw, 14px);
+  --return-size: 32px;
+  --return-offset: calc(17px + var(--trail-width));
+  --return-space: calc(var(--return-size) + var(--return-offset));
   width: 100%;
   min-height: 0;
-  flex: 0 1 max(24cqw, min(46dvh - 4.5rem, 12rem + 26cqw));
+  flex: 0 1 calc(max(24cqw, min(46dvh - 4.5rem, 12rem + 26cqw)) + var(--return-space));
+  padding-block-end: var(--return-space);
   margin: 0;
   /* Put spare space below the illustration as the window narrows. */
   margin-block-start: calc(var(--mosaic-spacing) * (1 - var(--compactness)));
@@ -174,6 +179,8 @@
   /* A wider window reveals more columns of the same centered panorama. */
   --mosaic-tile: max(3px, 5.5px - var(--width-shortfall) / 250);
   --panorama-width: calc(396 * var(--mosaic-tile));
+  --trail-baseline: 96%;
+  --trail-left: 4.5%;
   position: relative;
   isolation: isolate;
   width: min(100%, var(--panorama-width));
@@ -304,9 +311,9 @@
 }
 
 .thinking-mosaic-trail {
-  top: calc(96% + 8px);
-  left: 4.5%;
-  width: clamp(9px, 1vw, 14px);
+  top: calc(var(--trail-baseline) + 8px);
+  left: var(--trail-left);
+  width: var(--trail-width);
   aspect-ratio: 1.4;
 }
 
@@ -330,6 +337,25 @@
 
 :root[data-theme="night"] .thinking-mosaic-boy {
   filter: invert(0.86);
+}
+
+.thinking-return {
+  position: absolute;
+  top: calc(var(--trail-baseline) + var(--return-offset));
+  left: max(-6px, calc(var(--trail-left) - var(--trail-width) / 3 - var(--return-size) / 2));
+  display: grid;
+  width: var(--return-size);
+  height: var(--return-size);
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.thinking-return:is(:hover, :focus-visible) {
+  border-color: var(--plum);
+  color: var(--ink);
 }
 
 .thinking-topics {
