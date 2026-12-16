@@ -140,6 +140,40 @@
           "visits": 1
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "pageViews": 53,
+      "visits": 3,
+      "countries": [
+        {
+          "code": "JP",
+          "pageViews": 16,
+          "visits": 2
+        },
+        {
+          "code": "US",
+          "pageViews": 37,
+          "visits": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "pageViews": 18,
+      "visits": 2,
+      "countries": [
+        {
+          "code": "HK",
+          "pageViews": 17,
+          "visits": 2
+        },
+        {
+          "code": "JP",
+          "pageViews": 1,
+          "visits": 0
+        }
+      ]
     }
   ]
 }
