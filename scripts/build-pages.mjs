@@ -11,7 +11,7 @@ const check = process.argv.includes("--check");
 
 const academicPages = [
   ["profile", "Academic", "Academic profile of Yiqing Sun, an MSc student in Computer Science and Engineering at DTU."],
-  ["master", "Topics in My Master", "Yiqing Sun's master's notes on formal methods, deep learning, and language models."],
+  ["master", "Topics in My Master", "Yiqing Sun's master's notes on formal methods, deep learning, language models, and neuro-symbolic methods."],
   ["undergraduate", "Questions Leading my (Undergraduate) CS Study", "The questions and diagrams behind Yiqing Sun's undergraduate computer science studies."]
 ];
 const sharedStyles = ["base-home", "site-shell-worldmodel", "collection"];

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Yiqing Sun's master's notes on formal methods, deep learning, and language models.">
+  <meta name="description" content="Yiqing Sun's master's notes on formal methods, deep learning, language models, and neuro-symbolic methods.">
   <title>Yiqing Sun - Topics in My Master</title>
   <script src="assets/scripts/theme-switcher.js?v=34aad13ac7"></script>
   <link rel="stylesheet" href="assets/styles/base-home.css?v=fa14fd279c">
@@ -16,7 +16,7 @@
   <script src="assets/scripts/diagram-sources.js" defer></script>
   <script src="assets/scripts/academic-pages.js?v=d66f6b1c1b" defer></script>
   <script src="assets/scripts/academic-viewer.js?v=14a3c535ec" defer></script>
-  <script src="assets/scripts/academic-reading.js?v=2f69c1e837" defer></script>
+  <script src="assets/scripts/academic-reading.js?v=8e6c24849c" defer></script>
 </head>
 <body class="academic-page">
   <div class="page">
@@ -54,7 +54,7 @@
           <header>
             <h2 id="study-logic">Logic &amp; Formal Methods</h2>
             <div class="study-part-sources">
-              <p class="diagram-caption study-part-source" data-source-for="study-axiomatic-systems">
+              <p class="diagram-caption study-part-source" data-source-for="study-axiomatic-systems" hidden>
                 <a class="diagram-source" href="https://github.com/Miro0o/miniWorldModel/blob/main/Science%20%26%20Engineering/%F0%9F%A7%AE%20Mathematics%20%26%20Formal%20Science/%F0%9F%A4%BC%E2%80%8D%E2%99%80%EF%B8%8F%20Mathematical%20Logic%20%28Foundations%20of%20Mathematics%29/%F0%9F%93%8D%20Formal%20System%2C%20Formal%20Semantics%2C%20and%20Formal%20Logic/Formal%20System%2C%20Formal%20Semantics%2C%20and%20Formal%20Logic.md#axiomatic-system-formal-system-and-formal-logic-" target="_blank" rel="noopener">
                   <span class="diagram-repository"><img src="assets/images/github-mark.svg" width="14" height="14" alt="">miniWorldModel</span> · <span class="diagram-source-title">Formal System, Formal Semantics, and Formal Logic</span>
                 </a>
@@ -457,6 +457,33 @@
                        sizes="auto, (max-width: 850px) 100vw, 720px" data-full-src="assets/images/collections/llm-inference-serving.png"
                        width="1536" height="1024" style="aspect-ratio: 1536 / 1024" loading="lazy" decoding="async" alt="LLM serving from compilation and cold start through prompt prefill and token-by-token decoding, with a multi-node GPU deployment.">
                 </button>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section class="study-part" aria-labelledby="study-neuro-symbolic">
+          <header>
+            <h2 id="study-neuro-symbolic">Evaluation, Verification, and Neuro-Symbolic Methods</h2>
+          </header>
+          <div class="study-questions">
+            <details class="study-question" id="study-symbolic-search" open>
+              <summary><span class="study-prompt">A Draft Statement of Research Interests</span></summary>
+              <div class="study-notes">
+                <p>My interest in this direction is motivated by both personal observations and current practices in research community: using neuro-symbolic methods to solve problems with <strong>“NP-like characteristics”</strong> – I use this to informally describe the intuition for problems which finding a good solution is hard because the search space grows exponentially, but verifying one is feasible. Such problems arise across computer science, including automated reasoning (e.g. proof generation), operational research (e.g. optimization), AI planning, program analysis, among many other areas. Traditional methods, whether learning-based or rule-based, struggle with problems of this structure because they cannot scale effectively to such large search spaces. Although useful ideas, such as abstraction and refinement, order reduction, equivalence, and canonicalization, etc., have been established, there is no efficient, universal framework for these problems. The <strong>neuro-symbolic paradigm</strong> appears promising: against the backdrop of the scaling law, an LLM can be viewed as a pretrained probability distribution over states in the search space of any input problem, while machenisms like formal methods provide deterministic guarantees for either pruning or verification for each specific class of problems. A common hypothesis is emerging in the research community: LLMs can serve as heuristics for guiding search (potentially much better than traditional heuristics), while mechanisms that provide guarantees, such as concrete execution and formal proofs, are used to support this process efficiently and soundly.</p>
+
+                <p>I find this approach interesting because it combines a scalable learning-based approach using LLMs, which does not require carefully handcrafted algorithms for specific problems, with the efficiency and soundness guarantees that classical approaches offer. In some respects, I think this resembles the <strong>successful shift from imperative to declarative programming</strong> in database querying: we increasingly focus on specifying what we want rather than how to achieve it. Even further, neuro-symbolic methods appear to be much more scalable and generalizable to all such NP-like problems.</p>
+
+                <blockquote>
+                  <p>Within this paradigm, evaluation and verification naturally take center stage: for NP-like problems, evaluation assesses properties that resist deterministic confirmation, while verification provides hard guarantees wherever possible. Beyond neuro-symbolic methods, this dual mechanism is central to the broader era of generative AI, reflecting a fundamental problem-solving principle: combining massive generation + rapid verification (evaluation). We see this paradigm succeed across domains: in software security, fuzzing discovers vulnerabilities through high-volume generation and fast concrete execution; in country development, huge population base plus rigorous filtering through exams and interviews can yield world-class engineers even within an imperfect educational pipeline 🤔; and in business, investors frequently test multiple product lines in parallel before doubling down on the winners and shutting down the rest.</p>
+                </blockquote>
+
+                <p>Some research questions recuring across these problems:</p>
+                <ol>
+                  <li><strong>Representation.</strong> How can we formulate a problem as a search task, and what information should we capture in each search state?</li>
+                  <li><strong>Search.</strong> How can we combine LLM guidance about which states to explore next with symbolic reasoning about which branches we can safely prune?</li>
+                  <li><strong>Verification /Evaluation</strong> How can we ensure that a solution preserves the properties we care about? Which properties can we prove formally, and what can we check through concrete execution or testing?</li>
+                  <li><strong>Feedback.</strong> How can we feed the results of verification and execution back into the search so that the system improves with each iteration?</li>
+                </ol>
               </div>
             </details>
           </div>
