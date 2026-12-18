@@ -196,6 +196,12 @@
           "visits": 3
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
     }
   ]
 }
