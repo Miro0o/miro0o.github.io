@@ -214,6 +214,23 @@
       "pageViews": 0,
       "visits": 0,
       "countries": []
+    },
+    {
+      "date": "2026-12-20",
+      "pageViews": 32,
+      "visits": 2,
+      "countries": [
+        {
+          "code": "CA",
+          "pageViews": 12,
+          "visits": 1
+        },
+        {
+          "code": "HK",
+          "pageViews": 20,
+          "visits": 1
+        }
+      ]
     }
   ]
 }
