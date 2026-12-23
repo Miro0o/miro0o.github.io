@@ -237,6 +237,18 @@
       "pageViews": 0,
       "visits": 0,
       "countries": []
+    },
+    {
+      "date": "2026-12-22",
+      "pageViews": 16,
+      "visits": 1,
+      "countries": [
+        {
+          "code": "CA",
+          "pageViews": 16,
+          "visits": 1
+        }
+      ]
     }
   ]
 }
