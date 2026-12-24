@@ -249,6 +249,18 @@
           "visits": 1
         }
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "pageViews": 1,
+      "visits": 1,
+      "countries": [
+        {
+          "code": "US",
+          "pageViews": 1,
+          "visits": 1
+        }
+      ]
     }
   ]
 }
