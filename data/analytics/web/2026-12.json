@@ -267,6 +267,18 @@
       "pageViews": 0,
       "visits": 0,
       "countries": []
+    },
+    {
+      "date": "2026-12-25",
+      "pageViews": 8,
+      "visits": 3,
+      "countries": [
+        {
+          "code": "JP",
+          "pageViews": 8,
+          "visits": 3
+        }
+      ]
     }
   ]
 }
