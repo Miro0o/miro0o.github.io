@@ -279,6 +279,18 @@
           "visits": 3
         }
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "pageViews": 1,
+      "visits": 1,
+      "countries": [
+        {
+          "code": "CN",
+          "pageViews": 1,
+          "visits": 1
+        }
+      ]
     }
   ]
 }
