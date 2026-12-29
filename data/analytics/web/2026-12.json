@@ -303,6 +303,23 @@
           "visits": 3
         }
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "pageViews": 7,
+      "visits": 2,
+      "countries": [
+        {
+          "code": "HK",
+          "pageViews": 1,
+          "visits": 1
+        },
+        {
+          "code": "US",
+          "pageViews": 6,
+          "visits": 1
+        }
+      ]
     }
   ]
 }
