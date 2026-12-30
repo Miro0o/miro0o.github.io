@@ -252,15 +252,9 @@
     },
     {
       "date": "2026-12-23",
-      "pageViews": 1,
-      "visits": 1,
-      "countries": [
-        {
-          "code": "US",
-          "pageViews": 1,
-          "visits": 1
-        }
-      ]
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
     },
     {
       "date": "2026-12-24",
@@ -294,15 +288,9 @@
     },
     {
       "date": "2026-12-27",
-      "pageViews": 3,
-      "visits": 3,
-      "countries": [
-        {
-          "code": "CN",
-          "pageViews": 3,
-          "visits": 3
-        }
-      ]
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
     },
     {
       "date": "2026-12-28",
@@ -320,6 +308,12 @@
           "visits": 1
         }
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
     }
   ]
 }
