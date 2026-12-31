@@ -288,9 +288,15 @@
     },
     {
       "date": "2026-12-27",
-      "pageViews": 0,
-      "visits": 0,
-      "countries": []
+      "pageViews": 3,
+      "visits": 3,
+      "countries": [
+        {
+          "code": "CN",
+          "pageViews": 3,
+          "visits": 3
+        }
+      ]
     },
     {
       "date": "2026-12-28",
@@ -311,6 +317,12 @@
     },
     {
       "date": "2026-12-29",
+      "pageViews": 0,
+      "visits": 0,
+      "countries": []
+    },
+    {
+      "date": "2026-12-30",
       "pageViews": 0,
       "visits": 0,
       "countries": []
