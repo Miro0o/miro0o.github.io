@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "provider": "cloudflare-web-analytics",
+    "hostname": "miro0o.github.io",
+    "excludeBots": true,
+    "siteHash": "737e6890efb83f79"
+  },
+  "days": [
+    {
+      "date": "2027-01-01",
+      "pageViews": 10,
+      "visits": 1,
+      "countries": [
+        {
+          "code": "HK",
+          "pageViews": 10,
+          "visits": 1
+        }
+      ]
+    }
+  ]
+}
